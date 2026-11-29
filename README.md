@@ -21,6 +21,7 @@ own project if something isn't working.
 - [`08-spike-heads`](08-spike-heads): Episode 08: Crushing Spike Traps
 - [`09-moving-platforms`](09-moving-platforms): Episode 09: Moving Platforms
 - [`10-falling-platforms`](10-falling-platforms): Episode 10: Falling Platforms
+- [`11-trampolines-and-fans`](11-trampolines-and-fans): Episode 11: Trampolines, Jump Pads and Fans
 
 ## Licence
 
