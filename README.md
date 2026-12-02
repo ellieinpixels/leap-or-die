@@ -22,6 +22,7 @@ own project if something isn't working.
 - [`09-moving-platforms`](09-moving-platforms): Episode 09: Moving Platforms
 - [`10-falling-platforms`](10-falling-platforms): Episode 10: Falling Platforms
 - [`11-trampolines-and-fans`](11-trampolines-and-fans): Episode 11: Trampolines, Jump Pads and Fans
+- [`12-fruit`](12-fruit): Episode 12: Collectibles and Pickups
 
 ## Licence
 
