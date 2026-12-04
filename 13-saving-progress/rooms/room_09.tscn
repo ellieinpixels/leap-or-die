@@ -1,0 +1,75 @@
+[gd_scene format=4 uid="uid://cgvy11h4gl3kk"]
+
+[ext_resource type="TileSet" uid="uid://h8vu1cuad47w" path="res://level/tileset.tres" id="1_2h0jq"]
+[ext_resource type="Texture2D" uid="uid://brqvhyngp8vam" path="res://assets/bg_blue.png" id="2_5krm7"]
+[ext_resource type="Texture2D" uid="uid://co0cpj18k7bdq" path="res://assets/start_flag.png" id="3_pd7bt"]
+[ext_resource type="PackedScene" uid="uid://ce0djcwr5e568" path="res://player/player.tscn" id="4_3ta0i"]
+[ext_resource type="Script" uid="uid://cte6wxgbi0lhh" path="res://hazards/hazard.gd" id="5_5c0fa"]
+[ext_resource type="PackedScene" uid="uid://bt6d6s2t3garm" path="res://objects/door.tscn" id="6_bb13p"]
+[ext_resource type="PackedScene" uid="uid://b4kf4u6f36uix" path="res://ui/hud.tscn" id="7_r1uyo"]
+[ext_resource type="PackedScene" uid="uid://yydqcnvd6ydo" path="res://objects/falling_platform.tscn" id="8_qe78d"]
+[ext_resource type="PackedScene" uid="uid://b8n660huk6htv" path="res://objects/fruit.tscn" id="10_pd7bt"]
+[ext_resource type="Script" uid="uid://dlhhdchftqd2m" path="res://rooms/room.gd" id="attached_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k6qus"]
+size = Vector2(600, 32)
+
+[node name="Room09" type="Node2D" unique_id=1213816076]
+script = ExtResource("attached_script")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1640593244]
+tile_map_data = PackedByteArray("AAD///r/AAAHAAAAAAAeAPr/AAAHAAAAAAD///v/AAAHAAEAAAAeAPv/AAAHAAEAAAD///z/AAAHAAEAAAAeAPz/AAAHAAEAAAD///3/AAAHAAEAAAAeAP3/AAAHAAEAAAD///7/AAAHAAEAAAAeAP7/AAAHAAEAAAD/////AAAHAAEAAAAeAP//AAAHAAEAAAD//wAAAAAHAAEAAAAeAAAAAAAHAAEAAAD//wEAAAAHAAEAAAAeAAEAAAAHAAEAAAD//wIAAAAHAAEAAAAeAAIAAAAHAAEAAAD//wMAAAAHAAEAAAAeAAMAAAAHAAEAAAD//wQAAAAHAAEAAAAeAAQAAAAHAAEAAAD//wUAAAAHAAEAAAAeAAUAAAAHAAEAAAD//wYAAAAHAAEAAAAeAAYAAAAHAAEAAAD//wcAAAAHAAEAAAAeAAcAAAAHAAEAAAD//wgAAAAHAAEAAAAeAAgAAAAHAAEAAAD//wkAAAAHAAEAAAAeAAkAAAAHAAEAAAD//woAAAAHAAEAAAAeAAoAAAAHAAEAAAD//wsAAAAHAAEAAAAeAAsAAAAHAAEAAAD//wwAAAAHAAEAAAAeAAwAAAAHAAEAAAD//w0AAAAGAAEAAAAaAA0AAAAGAAAAAAAeAA0AAAAIAAEAAAD//w4AAAAGAAEAAAAAAA4AAAAHAAEAAAABAA4AAAAHAAEAAAACAA4AAAAHAAEAAAADAA4AAAAIAAEAAAAaAA4AAAAGAAEAAAAbAA4AAAAHAAEAAAAcAA4AAAAHAAEAAAAdAA4AAAAHAAEAAAAeAA4AAAAIAAEAAAD//w8AAAAGAAEAAAAAAA8AAAAHAAEAAAABAA8AAAAHAAEAAAACAA8AAAAHAAEAAAADAA8AAAAIAAEAAAAaAA8AAAAGAAEAAAAbAA8AAAAHAAEAAAAcAA8AAAAHAAEAAAAdAA8AAAAHAAEAAAAeAA8AAAAIAAEAAAD//xAAAAAGAAEAAAAAABAAAAAHAAEAAAABABAAAAAHAAEAAAACABAAAAAHAAEAAAADABAAAAAIAAEAAAAaABAAAAAGAAEAAAAbABAAAAAHAAEAAAAcABAAAAAHAAEAAAAdABAAAAAHAAEAAAAeABAAAAAIAAEAAAAAAA0AAAAHAAAAAAABAA0AAAAHAAAAAAACAA0AAAAHAAAAAAADAA0AAAAIAAAAAAAbAA0AAAAHAAAAAAAcAA0AAAAHAAAAAAAdAA0AAAAHAAAAAAA=")
+tile_set = ExtResource("1_2h0jq")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1604445658]
+z_index = -10
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(-12, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1528863776]
+z_index = -10
+texture_repeat = 2
+texture = ExtResource("2_5krm7")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 544, 334)
+
+[node name="StartFlag" type="Sprite2D" parent="." unique_id=214238278]
+z_index = -1
+position = Vector2(24, 176)
+texture = ExtResource("3_pd7bt")
+
+[node name="Player" parent="." unique_id=733001990 instance=ExtResource("4_3ta0i")]
+position = Vector2(32, 208)
+
+[node name="Pit" type="Area2D" parent="." unique_id=225544408]
+position = Vector2(240, 300)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("5_5c0fa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pit" unique_id=1441109040]
+shape = SubResource("RectangleShape2D_k6qus")
+
+[node name="Door" parent="." unique_id=1923272855 instance=ExtResource("6_bb13p")]
+position = Vector2(448, 184)
+
+[node name="HUD" parent="." unique_id=1941169439 instance=ExtResource("7_r1uyo")]
+
+[node name="FallingPlatform" parent="." unique_id=806068769 instance=ExtResource("8_qe78d")]
+position = Vector2(112, 192)
+
+[node name="FallingPlatform2" parent="." unique_id=1686671348 instance=ExtResource("8_qe78d")]
+position = Vector2(176, 172)
+
+[node name="FallingPlatform3" parent="." unique_id=1566367003 instance=ExtResource("8_qe78d")]
+position = Vector2(240, 152)
+
+[node name="FallingPlatform4" parent="." unique_id=805595200 instance=ExtResource("8_qe78d")]
+position = Vector2(304, 172)
+
+[node name="FallingPlatform5" parent="." unique_id=812640640 instance=ExtResource("8_qe78d")]
+position = Vector2(368, 192)
+
+[node name="Fruit" parent="." unique_id=1984740812 instance=ExtResource("10_pd7bt")]
+position = Vector2(240, 112)

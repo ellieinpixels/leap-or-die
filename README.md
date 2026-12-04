@@ -23,6 +23,7 @@ own project if something isn't working.
 - [`10-falling-platforms`](10-falling-platforms): Episode 10: Falling Platforms
 - [`11-trampolines-and-fans`](11-trampolines-and-fans): Episode 11: Trampolines, Jump Pads and Fans
 - [`12-fruit`](12-fruit): Episode 12: Collectibles and Pickups
+- [`13-saving-progress`](13-saving-progress): Episode 13: Save and Load Game Progress
 
 ## Licence
 
