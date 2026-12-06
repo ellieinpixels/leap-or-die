@@ -24,6 +24,7 @@ own project if something isn't working.
 - [`11-trampolines-and-fans`](11-trampolines-and-fans): Episode 11: Trampolines, Jump Pads and Fans
 - [`12-fruit`](12-fruit): Episode 12: Collectibles and Pickups
 - [`13-saving-progress`](13-saving-progress): Episode 13: Save and Load Game Progress
+- [`14-title-screen`](14-title-screen): Episode 14: Main Menu and Title Screen
 
 ## Licence
 

@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://c881pplkp3yqg"]
+
+[ext_resource type="FontFile" uid="uid://bha0rg441tmjq" path="res://assets/ui/font.png" id="1_rqugq"]
+
+[resource]
+default_font = ExtResource("1_rqugq")
+default_font_size = 10
