@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bcm8jdwyuubbi"]
+
+[ext_resource type="Script" uid="uid://dnqt08ka7lljh" path="res://ui/title.gd" id="1_8abyn"]
+[ext_resource type="Texture2D" uid="uid://brqvhyngp8vam" path="res://assets/bg_blue.png" id="1_co4ec"]
+
+[node name="Title" type="Control" unique_id=672820192]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8abyn")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2044329353]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_co4ec")
+stretch_mode = 1
+
+[node name="Name" type="Label" parent="." unique_id=277685853]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "LEAP OR DIE"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=975108390]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -10.0
+offset_right = 50.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Play" type="Button" parent="Buttons" unique_id=484119933]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PLAY"
+
+[node name="Levels" type="Button" parent="Buttons" unique_id=1667612421]
+unique_name_in_owner = true
+layout_mode = 2
+text = "LEVELS"
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=782752856]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"
+
+[node name="Help" type="Label" parent="." unique_id=797112811]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "R RESTART   ESC BACK"
+horizontal_alignment = 1

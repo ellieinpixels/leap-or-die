@@ -1,0 +1,121 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://rooms/room.gd" id="attached_script"]
+
+[ext_resource type="TileSet" path="res://level/tileset.tres" id="1_leo86"]
+[ext_resource type="Texture2D" path="res://assets/bg_blue.png" id="2_us82q"]
+[ext_resource type="Texture2D" path="res://assets/start_flag.png" id="3_rbbq3"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="4_rajl4"]
+[ext_resource type="Script" path="res://hazards/hazard.gd" id="5_ecnsn"]
+[ext_resource type="PackedScene" path="res://objects/door.tscn" id="6_yxmih"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_l387a"]
+[ext_resource type="Script" path="res://hazards/track.gd" id="8_vqwsm"]
+[ext_resource type="Script" path="res://hazards/path_mover.gd" id="9_0csvp"]
+[ext_resource type="PackedScene" path="res://objects/moving_platform.tscn" id="10_5f6eb"]
+[ext_resource type="PackedScene" path="res://hazards/saw.tscn" id="11_lu56e"]
+[ext_resource type="PackedScene" path="res://objects/fruit.tscn" id="12_jol3p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k6qus"]
+size = Vector2(600, 32)
+
+[sub_resource type="Curve2D" id="Curve2D_peq47"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 104, 200, 0, 0, 0, 0, 104, 72)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_mb5ga"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 152, 68, 0, 0, 0, 0, 216, 68)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_sir3b"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 272, 84, 0, 0, 0, 0, 368, 84)
+}
+point_count = 2
+
+[node name="Room18" type="Node2D" unique_id=1213816076]
+script = ExtResource("attached_script")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1640593244]
+tile_map_data = PackedByteArray("AAD///r/AAAHAAAAAAAeAPr/AAAHAAAAAAD///v/AAAHAAEAAAAeAPv/AAAHAAEAAAD///z/AAAHAAEAAAAeAPz/AAAHAAEAAAD///3/AAAHAAEAAAAeAP3/AAAHAAEAAAD///7/AAAHAAEAAAAeAP7/AAAHAAEAAAD/////AAAHAAEAAAAeAP//AAAHAAEAAAD//wAAAAAHAAEAAAAeAAAAAAAHAAEAAAD//wEAAAAHAAEAAAAeAAEAAAAHAAEAAAD//wIAAAAHAAEAAAAeAAIAAAAHAAEAAAD//wMAAAAHAAEAAAAeAAMAAAAHAAEAAAD//wQAAAAHAAEAAAAeAAQAAAAHAAEAAAD//wUAAAAHAAEAAAAeAAUAAAAIAAEAAAD//wYAAAAHAAEAAAAYAAYA//////////8ZAAYA//////////8aAAYA//////////8eAAYAAAAHAAEAAAD//wcAAAAHAAEAAAAaAAcA//////////8eAAcAAAAHAAEAAAD//wgAAAAHAAEAAAAaAAgA//////////8eAAgAAAAHAAEAAAD//wkAAAAHAAEAAAAaAAkA//////////8eAAkAAAAHAAEAAAD//woAAAAHAAEAAAAHAAoA//////////8IAAoA//////////8JAAoA//////////8KAAoA//////////8TAAoA//////////8UAAoA//////////8VAAoA//////////8WAAoA//////////8aAAoA//////////8eAAoAAAAHAAEAAAD//wsAAAAHAAEAAAAHAAsA//////////8IAAsA//////////8JAAsA//////////8KAAsA//////////8aAAsA//////////8eAAsAAAAHAAEAAAD//wwAAAAHAAEAAAAaAAwA//////////8eAAwAAAAHAAEAAAD//w0AAAAGAAEAAAAaAA0A//////////8eAA0AAAAHAAEAAAD//w4AAAAGAAEAAAAAAA4AAAAHAAEAAAABAA4AAAAHAAEAAAACAA4AAAAHAAEAAAADAA4AAAAHAAEAAAAEAA4AAAAIAAEAAAAFAA4A//////////8GAA4A//////////8HAA4A//////////8IAA4A//////////8JAA4A//////////8KAA4A//////////8LAA4A//////////8MAA4A//////////8QAA4A//////////8RAA4A//////////8SAA4A//////////8TAA4A//////////8UAA4A//////////8VAA4A//////////8WAA4A//////////8XAA4A//////////8YAA4A//////////8ZAA4A//////////8aAA4A//////////8bAA4A//////////8cAA4A//////////8dAA4A//////////8eAA4AAAAHAAEAAAD//w8AAAAGAAEAAAAAAA8AAAAHAAEAAAABAA8AAAAHAAEAAAACAA8AAAAHAAEAAAADAA8AAAAHAAEAAAAEAA8AAAAIAAEAAAAFAA8A//////////8GAA8A//////////8HAA8A//////////8IAA8A//////////8JAA8A//////////8KAA8A//////////8LAA8A//////////8MAA8A//////////8QAA8A//////////8RAA8A//////////8SAA8A//////////8TAA8A//////////8UAA8A//////////8VAA8A//////////8WAA8A//////////8XAA8A//////////8YAA8A//////////8ZAA8A//////////8aAA8A//////////8bAA8A//////////8cAA8A//////////8dAA8A//////////8eAA8AAAAHAAEAAAD//xAAAAAGAAEAAAAAABAAAAAHAAEAAAABABAAAAAHAAEAAAACABAAAAAHAAEAAAADABAAAAAHAAEAAAAEABAAAAAIAAEAAAAFABAA//////////8GABAA//////////8HABAA//////////8IABAA//////////8JABAA//////////8KABAA//////////8LABAA//////////8MABAA//////////8QABAA//////////8RABAA//////////8SABAA//////////8TABAA//////////8UABAA//////////8VABAA//////////8WABAA//////////8XABAA//////////8YABAA//////////8ZABAA//////////8aABAA//////////8bABAA//////////8cABAA//////////8dABAA//////////8eABAAAAAHAAEAAAAJAAUAAAAGAAAAAAAKAAUAAAAHAAAAAAALAAUAAAAHAAAAAAAMAAUAAAAHAAAAAAANAAUAAAAIAAAAAAAZAAUAAAAGAAAAAAAaAAUAAAAHAAAAAAAbAAUAAAAHAAAAAAAcAAUAAAAHAAAAAAAdAAUAAAAHAAAAAAAAAA0AAAAHAAAAAAABAA0AAAAHAAAAAAACAA0AAAAHAAAAAAADAA0AAAAHAAAAAAAEAA0AAAAIAAAAAAA=")
+tile_set = ExtResource("1_leo86")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1604445658]
+z_index = -10
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(-12, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1528863776]
+z_index = -10
+texture_repeat = 2
+texture = ExtResource("2_us82q")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 544, 334)
+
+[node name="StartFlag" type="Sprite2D" parent="." unique_id=214238278]
+z_index = -1
+position = Vector2(32, 176)
+texture = ExtResource("3_rbbq3")
+
+[node name="Player" parent="." unique_id=733001990 instance=ExtResource("4_rajl4")]
+position = Vector2(40, 208)
+
+[node name="Pit" type="Area2D" parent="." unique_id=225544408]
+position = Vector2(240, 300)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("5_ecnsn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pit" unique_id=1441109040]
+shape = SubResource("RectangleShape2D_k6qus")
+
+[node name="Door" parent="." unique_id=1923272855 instance=ExtResource("6_yxmih")]
+position = Vector2(448, 56)
+
+[node name="HUD" parent="." unique_id=1941169439 instance=ExtResource("7_l387a")]
+
+[node name="Elevator" type="Path2D" parent="." unique_id=1842241836]
+curve = SubResource("Curve2D_peq47")
+
+[node name="Track" type="Node2D" parent="Elevator" unique_id=1011234574]
+z_index = -2
+script = ExtResource("8_vqwsm")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Elevator" unique_id=625446062]
+script = ExtResource("9_0csvp")
+speed = 45.0
+
+[node name="MovingPlatform" parent="Elevator/PathFollow2D" unique_id=746325232 instance=ExtResource("10_5f6eb")]
+
+[node name="SawTrack" type="Path2D" parent="." unique_id=1784024811]
+curve = SubResource("Curve2D_mb5ga")
+
+[node name="Track" type="Node2D" parent="SawTrack" unique_id=891153290]
+z_index = -2
+script = ExtResource("8_vqwsm")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="SawTrack" unique_id=1374627249]
+script = ExtResource("9_0csvp")
+speed = 40.0
+
+[node name="Saw" parent="SawTrack/PathFollow2D" unique_id=65176238 instance=ExtResource("11_lu56e")]
+
+[node name="Ferry" type="Path2D" parent="." unique_id=1328605008]
+curve = SubResource("Curve2D_sir3b")
+
+[node name="Track" type="Node2D" parent="Ferry" unique_id=742107881]
+z_index = -2
+script = ExtResource("8_vqwsm")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Ferry" unique_id=1331306945]
+script = ExtResource("9_0csvp")
+speed = 55.0
+
+[node name="MovingPlatform" parent="Ferry/PathFollow2D" unique_id=1050648246 instance=ExtResource("10_5f6eb")]
+
+[node name="Fruit" parent="." unique_id=1051876252 instance=ExtResource("12_jol3p")]
+position = Vector2(320, 40)

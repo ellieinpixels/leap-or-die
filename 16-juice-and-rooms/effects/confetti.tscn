@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dwmkip1py3avj"]
+
+[ext_resource type="Texture2D" uid="uid://c06x7f8ecbjdp" path="res://assets/effects/confetti.png" id="1_tysvd"]
+[ext_resource type="Script" uid="uid://bq84robw1twrc" path="res://effects/one_shot_particles.gd" id="2_cik1k"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xvm2w"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_rtkag"]
+offsets = PackedFloat32Array(0, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dnprr"]
+gradient = SubResource("Gradient_rtkag")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4mb3y"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 55.0
+initial_velocity_min = 90.0
+initial_velocity_max = 170.0
+angular_velocity_min = -360.0
+angular_velocity_max = 359.99997
+gravity = Vector3(0, 320, 0)
+damping_min = 20.0
+damping_max = 40.0
+scale_min = 0.17999999
+scale_max = 0.29999998
+color_ramp = SubResource("GradientTexture1D_dnprr")
+anim_offset_max = 1.0
+
+[node name="Confetti" type="GPUParticles2D" unique_id=980791898]
+material = SubResource("CanvasItemMaterial_xvm2w")
+emitting = false
+amount = 40
+texture = ExtResource("1_tysvd")
+lifetime = 1.4000000000000001
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_4mb3y")
+script = ExtResource("2_cik1k")

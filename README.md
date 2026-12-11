@@ -26,6 +26,7 @@ own project if something isn't working.
 - [`13-saving-progress`](13-saving-progress): Episode 13: Save and Load Game Progress
 - [`14-title-screen`](14-title-screen): Episode 14: Main Menu and Title Screen
 - [`15-level-select`](15-level-select): Episode 15: Level Select with Unlockable Levels
+- [`16-juice-and-rooms`](16-juice-and-rooms): Episode 16: Screen Shake, Juice and More Rooms
 
 ## Licence
 
